@@ -1,0 +1,12 @@
+# Habit Flow - Requirements
+# Core dependencies
+kivy==2.3.1
+kivy-deps.angle==0.4.0
+kivy-deps.glew==0.3.1
+kivy-deps.sdl2==0.8.0
+
+# For building Android APK (optional)
+# buildozer==1.5.0
+
+# For building Windows executable (optional)
+# pyinstaller==6.3.0

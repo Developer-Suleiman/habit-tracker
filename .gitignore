@@ -1,0 +1,10 @@
+.venv/
+.venv_linux/
+.buildozer/
+bin/
+dist/
+build/
+__pycache__/
+*.spec.bak
+# personal data
+habits.json
