@@ -726,6 +726,7 @@ class StatsScreen(Screen):
     current_streaks = NumericProperty(0)
     best_streak = NumericProperty(0)
     weekly_data = ListProperty([0, 0, 0, 0, 0, 0, 0])
+    day_letters = ListProperty(["", "", "", "", "", "", ""])
     completion_rate = NumericProperty(0)
     avg_completions = NumericProperty(0)
     
@@ -766,6 +767,8 @@ class StatsScreen(Screen):
         
         # Build weekly data
         self.weekly_data = [week_completions.get(i, 0) for i in range(7)]
+        # The chart ends today, so name each day to match its bar
+        self.day_letters = ["MTWTFSS"[(today - timedelta(days=6 - i)).weekday()] for i in range(7)]
         
         # Calculate average
         self.avg_completions = round(sum(self.weekly_data) / 7, 1) if self.weekly_data else 0
