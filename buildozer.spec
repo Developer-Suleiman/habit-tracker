@@ -6,7 +6,7 @@ package.name = habitflow
 package.domain = org.habitflow
 
 source.dir = .
-source.include_exts = py,png,jpg,kv,atlas,json
+source.include_exts = py,png,jpg,kv,atlas,json,ttf
 source.include_patterns = assets/*,images/*,*.json
 source.exclude_dirs = .venv,bin,build,.git,.qodo,__pycache__
 

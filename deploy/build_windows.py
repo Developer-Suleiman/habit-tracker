@@ -40,6 +40,7 @@ def build_windows():
         '--runtime-hook', os.path.join(project_root, 'pyi_rth_kivy_deps.py'),
         # Add Kivy data files
         '--add-data', 'habit.kv;.',
+        '--add-data', 'fonts;fonts',
         # Exclude problematic modules
         '--exclude-module=kivy_deps.angle',
         '--exclude-module=kivy_deps.glew',

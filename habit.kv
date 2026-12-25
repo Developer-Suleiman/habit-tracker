@@ -67,7 +67,7 @@
     canvas.before:
         # Glass background
         Color:
-            rgba: get_color_from_hex(BG_CARD) + [0.95]
+            rgba: get_color_from_hex(BG_CARD)[:3] + [0.95]
         RoundedRectangle:
             pos: self.pos
             size: self.size
@@ -160,7 +160,7 @@
     font_size: sp(20)
     canvas.before:
         Color:
-            rgba: get_color_from_hex(BG_ELEVATED) if self.state == 'normal' else get_color_from_hex(ACCENT_PRIMARY) + [0.3]
+            rgba: get_color_from_hex(BG_ELEVATED) if self.state == 'normal' else get_color_from_hex(ACCENT_PRIMARY)[:3] + [0.3]
         RoundedRectangle:
             pos: self.pos
             size: self.size
@@ -400,13 +400,13 @@
             on_release: root.mark_done()
             canvas.before:
                 Color:
-                    rgba: get_color_from_hex(ACCENT_SUCCESS) + [0.2 if root.is_done_today else 0.08]
+                    rgba: get_color_from_hex(ACCENT_SUCCESS)[:3] + [0.2 if root.is_done_today else 0.08]
                 RoundedRectangle:
                     pos: self.pos
                     size: self.size
                     radius: [dp(14)]
                 Color:
-                    rgba: get_color_from_hex(ACCENT_SUCCESS) + [0.5 if root.is_done_today else 0.2]
+                    rgba: get_color_from_hex(ACCENT_SUCCESS)[:3] + [0.5 if root.is_done_today else 0.2]
                 Line:
                     rounded_rectangle: [self.x, self.y, self.width, self.height, dp(14)]
                     width: 1.5 if root.is_done_today else 1
@@ -423,7 +423,7 @@
             on_release: root.request_delete()
             canvas.before:
                 Color:
-                    rgba: get_color_from_hex(ACCENT_DANGER) + [0.1]
+                    rgba: get_color_from_hex(ACCENT_DANGER)[:3] + [0.1]
                 RoundedRectangle:
                     pos: self.pos
                     size: self.size
@@ -998,7 +998,7 @@
                 size: self.size
             # Gradient glow at top
             Color:
-                rgba: get_color_from_hex(ACCENT_PRIMARY) + [0.08]
+                rgba: get_color_from_hex(ACCENT_PRIMARY)[:3] + [0.08]
             Ellipse:
                 pos: self.center_x - dp(200), self.top - dp(150)
                 size: dp(400), dp(300)
@@ -1058,7 +1058,7 @@
                         canvas.before:
                             # Glow effect
                             Color:
-                                rgba: get_color_from_hex(ACCENT_PRIMARY) + [0.3]
+                                rgba: get_color_from_hex(ACCENT_PRIMARY)[:3] + [0.3]
                             RoundedRectangle:
                                 pos: self.x - dp(3), self.y - dp(3)
                                 size: self.width + dp(6), self.height + dp(6)
@@ -1088,7 +1088,7 @@
                             radius: [dp(20)]
                         # Progress accent
                         Color:
-                            rgba: get_color_from_hex(ACCENT_SUCCESS) + [0.8]
+                            rgba: get_color_from_hex(ACCENT_SUCCESS)[:3] + [0.8]
                         RoundedRectangle:
                             pos: self.x, self.y
                             size: self.width * (root.completion_percent / 100), dp(3)

@@ -2,6 +2,11 @@
 import os
 import sys
 
+# Emoji in messages must never stop the app when output can't show them
+for _stream in (sys.stdout, sys.stderr):
+    if _stream is not None and hasattr(_stream, 'reconfigure'):
+        _stream.reconfigure(errors='replace')
+
 # Set Kivy environment variables BEFORE importing Kivy
 # Force GLEW backend instead of ANGLE (ANGLE has PyInstaller issues)
 os.environ['KIVY_GL_BACKEND'] = 'glew'
@@ -29,6 +34,7 @@ from kivy.graphics import Color, RoundedRectangle, Rectangle, Line, Ellipse
 from kivy.graphics.texture import Texture
 from kivy.metrics import dp, sp
 from kivy.core.window import Window
+from kivy.core.text import LabelBase
 from kivy.utils import get_color_from_hex
 from datetime import date, datetime, timedelta
 from collections import defaultdict
@@ -72,6 +78,15 @@ Clock.max_iteration = 100
 
 # File paths
 KV_FILE = resource_path("habit.kv")
+
+# Kivy's default font has no emoji, so replace it with one that does
+LabelBase.register(
+    name="Roboto",
+    fn_regular=resource_path(os.path.join("fonts", "HabitFlow-Regular.ttf")),
+    fn_bold=resource_path(os.path.join("fonts", "HabitFlow-Bold.ttf")),
+    fn_italic=resource_path(os.path.join("fonts", "HabitFlow-Italic.ttf")),
+    fn_bolditalic=resource_path(os.path.join("fonts", "HabitFlow-BoldItalic.ttf")),
+)
 DATA_FILE = get_data_path("habits.json")
 
 # Modern color palette - Dark theme with neon accents
